@@ -743,8 +743,9 @@ function audioUrl(rel) {
 function speakFallback(text, mark) {
   if (!text || !('speechSynthesis' in window)) { if (mark) mark(); return; }
   try {
-    const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g, ''));
-    u.lang = 'en-US';
+    const raw = String(text).replace(/<[^>]+>/g, '');
+    const u = new SpeechSynthesisUtterance(raw);
+    u.lang = /[\u0400-\u04FF]/.test(raw) ? 'ru-RU' : 'en-US';
     u.rate = 0.9;
     if (mark) { u.onend = mark; u.onerror = mark; }
     speechSynthesis.cancel();
